@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Global styles for the Document Editor app.
+   Plain CSS only — no Tailwind, no component library. Everything the app
+   looks like is defined right here, in one file, using regular class names.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1a1a1a;
+  background-color: #f5f5f5;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.btn:hover {
+  background-color: #333333;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border-color: #d0d0d0;
+}
+
+.btn-secondary:hover {
+  background-color: #f0f0f0;
+}
+
+.btn-danger {
+  background-color: #ffffff;
+  color: #c0362c;
+  border-color: #e5b4af;
+}
+
+.btn-danger:hover {
+  background-color: #fbeceb;
+}
+
+.btn-icon {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #444444;
+  border: 1px solid #d0d0d0;
+}
+
+.btn-icon:hover {
+  background-color: #f0f0f0;
+}
+
+/* ---------- Document list ---------- */
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.doc-card:hover {
+  border-color: #b0b0b0;
+}
+
+.doc-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.doc-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-card-meta {
+  font-size: 12px;
+  color: #777777;
+  margin: 0;
+}
+
+.doc-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 16px;
+  text-align: center;
+  border: 1px dashed #cccccc;
+  border-radius: 8px;
+  color: #777777;
+}
+
+/* ---------- Alerts ---------- */
+
+.alert-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  background-color: #fbeceb;
+  border: 1px solid #e5b4af;
+  border-radius: 6px;
+  color: #c0362c;
+  font-size: 14px;
+}
+
+.alert-error button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.offline-banner {
+  padding: 8px 24px;
+  background-color: #fff4e5;
+  border-bottom: 1px solid #f0c98c;
+  color: #8a5a00;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Editor page ---------- */
+
+.title-input {
+  width: 100%;
+  max-width: 420px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+  padding: 4px 0;
+}
+
+.save-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #777777;
+  min-width: 90px;
+  text-align: right;
+}
+
+.save-status.saved {
+  color: #1a8f4a;
+}
+
+.save-status.error {
+  color: #c0362c;
+}
+
+.editor-shell {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  background-color: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.toolbar select {
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #d0d0d0;
+  background-color: #ffffff;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: #e0e0e0;
+  margin: 0 4px;
+}
+
+.toolbar-btn {
+  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid #d0d0d0;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+.toolbar-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.toolbar-btn.active {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-color: #1a1a1a;
+}
+
+/* ---------- Editor content (Tiptap / ProseMirror) ---------- */
+
+.editor-content {
+  min-height: 60vh;
+  padding: 32px 40px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.editor-content .ProseMirror {
+  outline: none;
+}
+
+.editor-content h1 {
+  font-size: 28px;
+  margin: 0.6em 0 0.3em;
+}
+
+.editor-content h2 {
+  font-size: 22px;
+  margin: 0.6em 0 0.3em;
+}
+
+.editor-content h3 {
+  font-size: 18px;
+  margin: 0.6em 0 0.3em;
+}
+
+.editor-content p {
+  margin: 0.5em 0;
+}
+
+.editor-content ul,
+.editor-content ol {
+  padding-left: 1.5em;
+}
+
+.editor-content mark {
+  background-color: #fef08a;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: #999999;
+}
+
+/* ---------- Loading / status text ---------- */
+
+.status-text {
+  color: #777777;
+  font-size: 14px;
+}
+
+.status-text.error {
+  color: #c0362c;
+}
+
+.center-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
