@@ -108,7 +108,7 @@ This JSON is stored directly inside a PostgreSQL `jsonb` column in Supabase.
 ### Clone the repository
 
 ```bash
-git clone https://github.com/abdullahbutt09/react-tiptap-editor.git
+git clone https://github.com/abmdevx/react-tiptap-editor.git
 ```
 
 ### Install dependencies
