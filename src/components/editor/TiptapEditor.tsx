@@ -5,6 +5,7 @@ import { TextStyleKit } from "@tiptap/extension-text-style"
 import Highlight from "@tiptap/extension-highlight"
 import { useEffect } from "react"
 
+import { EditorStatusBar } from "@/components/editor/EditorStatusBar"
 import { EditorToolbar } from "@/components/editor/EditorToolbar"
 
 interface TiptapEditorProps {
@@ -57,11 +58,12 @@ export function TiptapEditor({
   }, [content, editor])
 
   return (
-    <div className="editor-shell">
+    <div className="flex flex-col gap-3">
       <EditorToolbar editor={editor} />
-      <div style={{ overflowY: "auto" }}>
+      <div className="min-h-[62vh] py-2 sm:py-10">
         <EditorContent editor={editor} />
       </div>
+      <EditorStatusBar editor={editor} />
     </div>
   )
 }

@@ -2,11 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document Editor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>Draftnest — A quiet place to write</title>
+    <meta
+      name="description"
+      content="Draftnest is a quiet, distraction-free place to write. Rich-text documents that save to the cloud, keep drafts offline, and sync when you reconnect."
+    />
+    <meta name="application-name" content="Draftnest" />
+    <meta name="apple-mobile-web-app-title" content="Draftnest" />
+    <meta name="theme-color" content="#0b0c0f" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Draftnest" />
+    <meta property="og:title" content="Draftnest — A quiet place to write" />
+    <meta
+      property="og:description"
+      content="A distraction-free writing app with cloud saving, offline drafts and automatic sync."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
+    <link rel="manifest" href="./public/site.webmanifest" />
+
+    <!-- Brand typefaces: Fraunces (display), Inter (interface), JetBrains Mono (code).
+         The app falls back to system fonts if these can't load (e.g. offline). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
+  <body class="bg-bg font-sans text-[15px] leading-normal text-ink antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

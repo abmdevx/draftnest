@@ -21,7 +21,14 @@ export function getDraft(id: string): Draft | null {
   return raw ? (JSON.parse(raw) as Draft) : null
 }
 
-// src/utils/offlineDraft.ts  (add this alongside saveDraft/markSynced/getDraft)
+/** True when a local draft exists that hasn't been synced to Supabase yet. */
+export function hasDirtyDraft(id: string): boolean {
+  try {
+    return getDraft(id)?.dirty === true
+  } catch {
+    return false // unreadable / corrupt draft — treat as none
+  }
+}
 
 export class OfflineSaveError extends Error {
   constructor() {

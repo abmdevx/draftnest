@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Writing surface. Tiptap/ProseMirror renders the document's own elements
+   (h1, p, ul, blockquote, …) without classes, so they are styled here as
+   plain CSS using the Tailwind theme variables.
+   ========================================================================== */
+
+@layer components {
+  .editor-content {
+    max-width: 720px;
+    min-height: 56vh;
+    margin: 0 auto;
+    padding: 0 4px;
+    font-size: 16px;
+    line-height: 1.78;
+    color: #dedcd5;
+    caret-color: var(--color-accent);
+    outline: none;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .editor-content {
+      font-size: 17px;
+    }
+  }
+
+  .editor-content > :first-child {
+    margin-top: 0;
+  }
+
+  .editor-content h1,
+  .editor-content h2,
+  .editor-content h3,
+  .editor-content h4,
+  .editor-content h5,
+  .editor-content h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    font-variation-settings: "opsz" 72;
+  }
+
+  .editor-content h1 {
+    margin: 1.4em 0 0.4em;
+    font-size: 1.9rem;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 640px) {
+    .editor-content h1 {
+      font-size: 2.35rem;
+    }
+  }
+
+  .editor-content h2 {
+    margin: 1.5em 0 0.4em;
+    font-size: 1.7rem;
+  }
+
+  .editor-content h3 {
+    margin: 1.4em 0 0.35em;
+    font-size: 1.3rem;
+  }
+
+  .editor-content h4,
+  .editor-content h5,
+  .editor-content h6 {
+    margin: 1.3em 0 0.3em;
+    font-size: 1.1rem;
+  }
+
+  .editor-content p {
+    margin: 0.8em 0;
+  }
+
+  .editor-content strong {
+    font-weight: 650;
+    color: var(--color-ink);
+  }
+
+  .editor-content ul,
+  .editor-content ol {
+    margin: 0.8em 0;
+    padding-left: 1.6em;
+  }
+
+  .editor-content ul {
+    list-style: disc;
+  }
+
+  .editor-content ol {
+    list-style: decimal;
+  }
+
+  .editor-content li {
+    margin: 0.25em 0;
+  }
+
+  .editor-content li > p {
+    margin: 0.2em 0;
+  }
+
+  .editor-content li::marker {
+    color: var(--color-ink-3);
+  }
+
+  .editor-content mark {
+    padding: 0.05em 0.25em;
+    color: #fff4d6;
+    background: rgb(233 184 114 / 0.28);
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .editor-content blockquote {
+    margin: 1.2em 0;
+    padding: 0.1em 0 0.1em 1.1em;
+    color: var(--color-ink-2);
+    font-family: var(--font-display);
+    font-style: italic;
+    border-left: 2px solid rgb(233 184 114 / 0.32);
+  }
+
+  .editor-content code {
+    padding: 0.15em 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--color-accent-hover);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-line);
+    border-radius: 5px;
+  }
+
+  .editor-content pre {
+    margin: 1.2em 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+    background: var(--color-surface-1);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .editor-content pre code {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: none;
+  }
+
+  .editor-content hr {
+    margin: 2em 0;
+    border: none;
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .editor-content p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--color-ink-3);
+  }
+}
