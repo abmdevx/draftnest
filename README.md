@@ -104,7 +104,7 @@ This JSON is stored directly inside a PostgreSQL `jsonb` column in Supabase.
 ### Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/abmdevx/draftnest.git
 cd draftnest
 ```
 
@@ -162,9 +162,3 @@ into your Supabase project.
 - Keyboard shortcuts customization
 - User authentication
 - Real-time synchronization
-
----
-
-## 📄 License
-
-This project is available under the MIT License.
